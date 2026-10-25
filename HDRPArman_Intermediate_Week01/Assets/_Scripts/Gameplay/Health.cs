@@ -24,4 +24,10 @@ public class Health : MonoBehaviour
         Debug.Log(gameObject.name + " died");
         Destroy(gameObject);
     }
+
+    public void TakeDamage(int damageAmount)
+    {
+        currentHealth -= damageAmount;
+        Debug.Log(gameObject.name + " Health: " + currentHealth);
+    }
 }
