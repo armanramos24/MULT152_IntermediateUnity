@@ -2,12 +2,19 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    public int maxHealth = 100;
+    public HealthConfig config;
     public int currentHealth;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentHealth = maxHealth;
+        if (config != null)
+        {
+            currentHealth = config.maxHealth;
+        }
+        else
+        {
+            Debug.LogWarning(gameObject.name + " has no HealthConfig assigned.");
+        }
     }
 
     // Update is called once per frame
@@ -21,7 +28,6 @@ public class Health : MonoBehaviour
 
     void Die()
     {
-        Debug.Log(gameObject.name + " died");
         Destroy(gameObject);
     }
 
