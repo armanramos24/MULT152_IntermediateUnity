@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
 {
     public Health playerHealth;
     public GameObject loseText;
+    public GameObject winText;
     bool restartPressed;
     bool isPaused;
     public GameObject pauseText;
@@ -32,7 +33,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = isPaused ? 0f : 1f;
     }
 
-    public GameObject winText;
+    
 
     void Update()
     {
